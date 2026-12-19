@@ -1,0 +1,47 @@
+name: Build mod
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+
+      - name: Cache ForgeGradle / Gradle caches
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+          key: ${{ runner.os }}-forgegradle-${{ hashFiles('build.gradle', 'gradle.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-forgegradle-
+
+      - name: Install Gradle 2.14.1 (required by ForgeGradle 2.1)
+        run: |
+          curl -fsSL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-2.14.1-bin.zip
+          sudo unzip -q /tmp/gradle.zip -d /opt
+          echo "/opt/gradle-2.14.1/bin" >> "$GITHUB_PATH"
+
+      - name: Build
+        run: |
+          gradle --version
+          gradle setupCIWorkspace --no-daemon --stacktrace
+          gradle build --no-daemon --stacktrace
+
+      - name: Upload JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AISuperResolution-1.8.9
+          path: build/libs/*.jar
+          if-no-files-found: error
