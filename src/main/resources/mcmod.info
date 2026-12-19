@@ -1,0 +1,16 @@
+[
+  {
+    "modid": "aisuperres",
+    "name": "Minecraft AI Super Resolution",
+    "description": "Renders the 3D world at a lower internal resolution and reconstructs it at native resolution with a lightweight GPU spatial upscaler (bilinear / bicubic + adaptive sharpening). HUD and GUI stay at native resolution. No machine learning, no external models.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "url": "",
+    "updateUrl": "",
+    "authorList": [],
+    "credits": "Sharpening is based on the contrast-adaptive approach of AMD FidelityFX RCAS (MIT). Bicubic uses the optimized Catmull-Rom filter.",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]
